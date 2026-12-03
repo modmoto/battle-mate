@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System;
+using System.Text.Json.Serialization;
 
 namespace battle_mate.Pages.BattleResult;
 
@@ -62,14 +63,14 @@ public class ProbabilityChain
     {
         get
         {
+            var wounds = ExpectedWounds;
             if (LethalStrikeChecked)
             {
-                var lethalHits = ExpectedWounds.SuccessResult / 6d;
-                var hitsWithOutLethal = ExpectedWounds.SuccessResult - lethalHits;
-                return new Probability(hitsWithOutLethal, ToArmorSave, RerollsArmorSaves, 0, lethalHits);
+                var lethalWounds = wounds.NaturalRollsOf(Math.Max(6, ToWound));
+                return new Probability(wounds.SuccessResult - lethalWounds, ToArmorSave, RerollsArmorSaves, 0, lethalWounds);
             }
-            
-            return ExpectedWounds.Append(ToArmorSave, RerollsArmorSaves);
+
+            return wounds.Append(ToArmorSave, RerollsArmorSaves);
         }
     }
 

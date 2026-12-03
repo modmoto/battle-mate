@@ -233,10 +233,10 @@ public class Probabilities
         
         Assert.AreEqual(12, probabilityChain.ExpectedHits.SuccessResult);
         Assert.AreEqual(6, probabilityChain.ExpectedWounds.SuccessResult);
-        Assert.AreEqual(3.5, probabilityChain.ExpectedArmorSaves.FailedResult);
-        Assert.AreEqual(2.5, probabilityChain.ExpectedArmorSaves.SuccessResult);
-        Assert.AreEqual(1.75, probabilityChain.ExpectedWardSaves.SuccessResult);
-        Assert.AreEqual(1.75, probabilityChain.ExpectedWardSaves.FailedResult);
+        Assert.AreEqual(4, probabilityChain.ExpectedArmorSaves.FailedResult);
+        Assert.AreEqual(2, probabilityChain.ExpectedArmorSaves.SuccessResult);
+        Assert.AreEqual(2, probabilityChain.ExpectedWardSaves.SuccessResult);
+        Assert.AreEqual(2, probabilityChain.ExpectedWardSaves.FailedResult);
     }
     
     [Test]
@@ -253,8 +253,8 @@ public class Probabilities
         };
         
         Assert.AreEqual(6, probabilityChain.ExpectedWounds.SuccessResult);
-        Assert.AreEqual(31d / 6d, probabilityChain.ExpectedArmorSaves.FailedResult, 1e-9);
-        Assert.AreEqual(5d / 6d, probabilityChain.ExpectedArmorSaves.SuccessResult, 1e-9);
+        Assert.AreEqual(16d / 3d, probabilityChain.ExpectedArmorSaves.FailedResult, 1e-9);
+        Assert.AreEqual(2d / 3d, probabilityChain.ExpectedArmorSaves.SuccessResult, 1e-9);
     }
     
     [Test]

@@ -75,4 +75,56 @@ public class ProbabilityBugs
         Assert.AreEqual(0.75, chain.ExpectedFailedWardSaves, Precision);
         Assert.AreEqual(0.75, chain.ExpectedWardSaves.RerollCount, Precision);
     }
+
+    [Test]
+    public void LethalStrike_CountsNaturalSixesOfWoundRolls()
+    {
+        var chain = Chain(wound: 2);
+        chain.LethalStrikeChecked = true;
+
+        Assert.AreEqual(10, chain.ExpectedWounds.SuccessResult, Precision);
+        Assert.AreEqual(2, chain.ExpectedArmorSaves.AdditionalFails, Precision);
+        Assert.AreEqual(6, chain.ExpectedArmorSaves.FailedResult, Precision);
+    }
+
+    [Test]
+    public void LethalStrike_DoesNotTriggerOnAutoWounds()
+    {
+        var chain = Chain(wound: 1);
+        chain.LethalStrikeChecked = true;
+
+        Assert.AreEqual(0, chain.ExpectedArmorSaves.AdditionalFails, Precision);
+    }
+
+    [Test]
+    public void LethalStrike_DoesNotTriggerOnPoisonWounds()
+    {
+        var chain = Chain();
+        chain.PoisonChecked = true;
+        chain.LethalStrikeChecked = true;
+
+        Assert.AreEqual(8d / 6d, chain.ExpectedArmorSaves.AdditionalFails, Precision);
+    }
+
+    [Test]
+    public void LethalStrike_RerolledSixesAreLethalToo()
+    {
+        var chain = Chain();
+        chain.LethalStrikeChecked = true;
+        chain.RerollsWound = new RerollDto { RerollFailsChecked = true };
+
+        Assert.AreEqual(9, chain.ExpectedWounds.SuccessResult, Precision);
+        Assert.AreEqual(3, chain.ExpectedArmorSaves.AdditionalFails, Precision);
+    }
+
+    [Test]
+    public void RerollFailedArmorSaves_DoesNotRerollLethalStrikes()
+    {
+        var chain = Chain();
+        chain.LethalStrikeChecked = true;
+        chain.RerollsArmorSaves = new RerollDto { RerollFailsChecked = true };
+
+        Assert.AreEqual(3, chain.ExpectedArmorSaves.SuccessResult, Precision);
+        Assert.AreEqual(3, chain.ExpectedArmorSaves.FailedResult, Precision);
+    }
 }
