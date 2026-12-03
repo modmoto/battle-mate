@@ -16,49 +16,65 @@ public class Probability
         Additional = additional;
         AdditionalFails = additionalFails;
     }
-    
+
     public Probability Append(int nextTarget, RerollDto rerolls = default)
     {
         return new Probability(SuccessResult, nextTarget, rerolls);
     }
-    
+
     public Probability NegativeAppend(int nextTarget, RerollDto rerolls = default)
     {
         return new Probability(FailedResult, nextTarget, rerolls);
     }
 
-    public double RerollCount
+    private bool IsRolled => Target is >= 2 and <= 6;
+
+    private bool Succeeds(int face) => face >= Target;
+
+    private bool IsRerolled(int face)
+    {
+        if (Rerolls == null || !IsRolled) return false;
+        if (Rerolls.Reroll1SChecked) return face == 1;
+        if (Rerolls.RerollFailsChecked) return !Succeeds(face);
+        if (Rerolls.RerollSuccessChecked) return Succeeds(face);
+        return false;
+    }
+
+    private double FinalFaceProbability(int face)
+    {
+        var rerolledShare = 0d;
+        for (var f = 1; f <= 6; f++)
+        {
+            if (IsRerolled(f)) rerolledShare += 1 / 6d;
+        }
+
+        var keptShare = IsRerolled(face) ? 0 : 1 / 6d;
+        return keptShare + rerolledShare / 6d;
+    }
+
+    private double SuccessChanceWithoutReroll => Target <= 1 ? 1 : Target >= 7 ? 0 : (7 - Target) / 6d;
+
+    private double SuccessChance
     {
         get
         {
-            if (Rerolls != null)
-            {
-                var targetProbability = (7 - Target) / 6d;
-                if (Rerolls.Reroll1SChecked)
-                {
-                    var onesRolled = (Additional + StartResult) / 6;
-                    return onesRolled * targetProbability;
-                }
-
-                if (Rerolls.RerollFailsChecked)
-                {
-                    var failed = StartResult - SuccessResultBase + AdditionalFails;
-                    var additionalSuccess = failed * targetProbability;
-                    return additionalSuccess;
-                }
-
-                if (Rerolls.RerollSuccessChecked)
-                {
-                    var pureSuccess = SuccessResultBase * targetProbability;
-                    return -(SuccessResultBase - pureSuccess);
-                }
-            }
-
-            return 0;
+            if (!IsRolled) return SuccessChanceWithoutReroll;
+            var chance = 0d;
+            for (var f = Target; f <= 6; f++) chance += FinalFaceProbability(f);
+            return chance;
         }
     }
 
-    private double SuccessResultBase => Additional + StartResult * ((7 - Target) / 6d);
-    public double SuccessResult => SuccessResultBase + RerollCount;
-    public double FailedResult => StartResult - SuccessResult + AdditionalFails;
+    public double NaturalRollsOf(int minimumFace)
+    {
+        if (!IsRolled) return 0;
+        var chance = 0d;
+        for (var f = minimumFace; f <= 6; f++) chance += FinalFaceProbability(f);
+        return StartResult * chance;
+    }
+
+    public double RerollCount => StartResult * (SuccessChance - SuccessChanceWithoutReroll);
+
+    public double SuccessResult => Additional + StartResult * SuccessChance;
+    public double FailedResult => StartResult * (1 - SuccessChance) + AdditionalFails;
 }

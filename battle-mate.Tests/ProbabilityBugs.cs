@@ -1,0 +1,78 @@
+using System;
+using battle_mate.Pages.BattleResult;
+using NUnit.Framework;
+
+namespace battle_mate.Tests;
+
+public class ProbabilityBugs
+{
+    private const double Precision = 1e-9;
+
+    private static ProbabilityChain Chain(int dice = 24, int hit = 4, int wound = 4, int armor = 4, int ward = 4) => new()
+    {
+        StartDice = dice,
+        ToHit = hit,
+        ToWound = wound,
+        ToArmorSave = armor,
+        ToWardSave = ward,
+    };
+
+    [Test]
+    public void RerollFailedWounds_WithPoison_RerollsAllFailedWoundRolls()
+    {
+        var chain = Chain();
+        chain.PoisonChecked = true;
+        chain.RerollsWound = new RerollDto { RerollFailsChecked = true };
+
+        Assert.AreEqual(10, chain.ExpectedWounds.SuccessResult, Precision);
+        Assert.AreEqual(2, chain.ExpectedWounds.RerollCount, Precision);
+    }
+
+    [Test]
+    public void Reroll1s_WithBattleFocus_DoesNotRerollExtraHits()
+    {
+        var chain = Chain();
+        chain.BattleFocusChecked = true;
+        chain.RerollsHit = new RerollDto { Reroll1SChecked = true };
+
+        Assert.AreEqual(2, chain.ExpectedHits.RerollCount, Precision);
+    }
+
+    [Test]
+    public void RerollFailedHits_WithBattleFocus_DoesNotSubtractExtraHits()
+    {
+        var chain = Chain();
+        chain.BattleFocusChecked = true;
+        chain.RerollsHit = new RerollDto { RerollFailsChecked = true };
+
+        Assert.AreEqual(6, chain.ExpectedHits.RerollCount, Precision);
+    }
+
+    [Test]
+    public void AutoHit_IgnoresRerolls()
+    {
+        var chain = Chain(hit: 1);
+        chain.RerollsHit = new RerollDto { Reroll1SChecked = true };
+
+        Assert.AreEqual(24, chain.ExpectedHits.SuccessResult, Precision);
+    }
+
+    [Test]
+    public void NoSave_IgnoresRerolls()
+    {
+        var chain = Chain(armor: 7, ward: 7);
+        chain.RerollsArmorSaves = new RerollDto { RerollFailsChecked = true };
+
+        Assert.AreEqual(6, chain.ExpectedFailedWardSaves, Precision);
+    }
+
+    [Test]
+    public void RerollFailedWardSaves()
+    {
+        var chain = Chain();
+        chain.RerollsWardSaves = new RerollDto { RerollFailsChecked = true };
+
+        Assert.AreEqual(0.75, chain.ExpectedFailedWardSaves, Precision);
+        Assert.AreEqual(0.75, chain.ExpectedWardSaves.RerollCount, Precision);
+    }
+}

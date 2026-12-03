@@ -253,8 +253,8 @@ public class Probabilities
         };
         
         Assert.AreEqual(6, probabilityChain.ExpectedWounds.SuccessResult);
-        Assert.AreEqual(5.166666666666667d, probabilityChain.ExpectedArmorSaves.FailedResult);
-        Assert.AreEqual(0.83333333333333326d, probabilityChain.ExpectedArmorSaves.SuccessResult);
+        Assert.AreEqual(31d / 6d, probabilityChain.ExpectedArmorSaves.FailedResult, 1e-9);
+        Assert.AreEqual(5d / 6d, probabilityChain.ExpectedArmorSaves.SuccessResult, 1e-9);
     }
     
     [Test]
@@ -341,8 +341,8 @@ public class Probabilities
             BattleFocusChecked = true
         };
         
-        Assert.AreEqual(9.3333333333333339d, probabilityChain.ExpectedHits.SuccessResult);
-        Assert.AreEqual(4.666666666666667d, probabilityChain.ExpectedWounds.SuccessResult);
+        Assert.AreEqual(28d / 3d, probabilityChain.ExpectedHits.SuccessResult, 1e-9);
+        Assert.AreEqual(14d / 3d, probabilityChain.ExpectedWounds.SuccessResult, 1e-9);
     }
     
     [Test]
@@ -442,8 +442,8 @@ public class Probabilities
     {
         var probability = new Probability(12, 4, new RerollDto { Reroll1SChecked = true });
         
-        Assert.AreEqual(7, probability.SuccessResult);
-        Assert.AreEqual(5, probability.FailedResult);
+        Assert.AreEqual(7, probability.SuccessResult, 1e-9);
+        Assert.AreEqual(5, probability.FailedResult, 1e-9);
     }
     
     [Test]
@@ -467,6 +467,6 @@ public class Probabilities
     {
         var probability = new Probability(12, 2, new RerollDto { RerollSuccessChecked = true });
         
-        Assert.AreEqual(10d * 5d/6d, probability.SuccessResult);
+        Assert.AreEqual(10d * 5d/6d, probability.SuccessResult, 1e-9);
     }
 }
