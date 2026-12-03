@@ -1,7 +1,6 @@
 using System.Threading.Tasks;
 using battle_mate.Pages.BattleResult;
 using battle_mate.Pages.ProbbilityCalculator;
-using Blazored.LocalStorage;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -19,7 +18,6 @@ public class Program
         builder.Services.AddSingleton<CombatResultState>();
         builder.Services.AddSingleton<ProbabilityState>();
         builder.Services.AddTransient<LocalStorageRepository>();
-        builder.Services.AddBlazoredLocalStorage();
 
         await builder.Build().RunAsync();
     }

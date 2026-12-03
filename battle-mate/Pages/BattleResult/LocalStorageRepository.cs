@@ -1,39 +1,67 @@
 ﻿using System.Collections.Generic;
+using System.Text.Json;
 using System.Threading.Tasks;
-using Blazored.LocalStorage;
+using Microsoft.JSInterop;
 
 namespace battle_mate.Pages.BattleResult;
 
 public class LocalStorageRepository
 {
-    private readonly ILocalStorageService _localStorageService;
+    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
+    private readonly IJSRuntime _jsRuntime;
     private string _optionKey = "combat-options";
     private string _probabilityKey = "probability-chains";
 
-    public LocalStorageRepository(ILocalStorageService localStorageService)
+    public LocalStorageRepository(IJSRuntime jsRuntime)
     {
-        _localStorageService = localStorageService;
+        _jsRuntime = jsRuntime;
     }
         
     public async Task<CombatOptions> LoadOptions()
     {
-        var itemAsync = await _localStorageService.GetItemAsync<CombatOptions>(_optionKey);
-        return itemAsync ?? new CombatOptions();
+        return await GetItem<CombatOptions>(_optionKey) ?? new CombatOptions();
     }
         
     public Task SetOptions(CombatOptions options)
     {
-        return _localStorageService.SetItemAsync(_optionKey, options).AsTask();
+        return SetItem(_optionKey, options);
     }
         
     public async Task<List<ProbabilityChain>> LoadProbabilities()
     {
-        var itemAsync = await _localStorageService.GetItemAsync<List<ProbabilityChain>>(_probabilityKey);
-        return itemAsync ?? new List<ProbabilityChain>();
+        return await GetItem<List<ProbabilityChain>>(_probabilityKey) ?? new List<ProbabilityChain>();
     }
         
     public Task SetProbabilities(List<ProbabilityChain> options)
     {
-        return _localStorageService.SetItemAsync(_probabilityKey, options).AsTask();
+        return SetItem(_probabilityKey, options);
+    }
+
+    private async Task<T> GetItem<T>(string key)
+    {
+        try
+        {
+            var json = await _jsRuntime.InvokeAsync<string>("localStorage.getItem", key);
+            return string.IsNullOrEmpty(json) ? default : JsonSerializer.Deserialize<T>(json, JsonOptions);
+        }
+        catch (JSException)
+        {
+            return default;
+        }
+        catch (JsonException)
+        {
+            return default;
+        }
+    }
+
+    private async Task SetItem<T>(string key, T value)
+    {
+        try
+        {
+            await _jsRuntime.InvokeVoidAsync("localStorage.setItem", key, JsonSerializer.Serialize(value, JsonOptions));
+        }
+        catch (JSException)
+        {
+        }
     }
 }
