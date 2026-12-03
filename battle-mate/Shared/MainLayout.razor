@@ -92,7 +92,13 @@
       _state.InitOptions(options);
       var probabilities = await _repository.LoadProbabilities();
       _probabilityState.Init(probabilities);
-      _windowVersion = await _javascript.InvokeAsync<int>("buildVersion");
+      try
+      {
+        _windowVersion = await _javascript.InvokeAsync<int>("buildVersion");
+      }
+      catch (JSException)
+      {
+      }
       StateHasChanged();
     }
     await base.OnAfterRenderAsync(firstRender);
