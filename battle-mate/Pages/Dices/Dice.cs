@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -79,7 +79,7 @@ public class Dice
 
     public RollResult ToWound(int border, RollResult oldRolls)
     {
-        return InternalRoll(oldRolls.SucessfullRolls - oldRolls.PoisonHits, oldRolls.DiceSides, RollState.ToWound, border, false, oldRolls.Fury, true, oldRolls.Poison, oldRolls.Poison5Up, oldRolls.PoisonHits, false, oldRolls.LethalStrike, oldRolls.LethalStrikeHits);
+        return InternalRoll(oldRolls.SucessfullRolls - oldRolls.PoisonedHits, oldRolls.DiceSides, RollState.ToWound, border, false, oldRolls.Fury, true, oldRolls.Poison, oldRolls.Poison5Up, oldRolls.PoisonHits, false, oldRolls.LethalStrike, oldRolls.LethalStrikeHits);
     }
 
     public RollResult ArmorSave(int border, RollResult oldRolls)

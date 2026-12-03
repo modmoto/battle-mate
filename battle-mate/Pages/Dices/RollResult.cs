@@ -1,3 +1,4 @@
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using battle_mate.Pages;
@@ -45,6 +46,11 @@ public class RollResult
         {
             PoisonHits = poisonHits;
         }
+        if (forHit && (poison || poison5Up))
+        {
+            var poisonFace = poison5Up ? 5 : 6;
+            PoisonedHits = rawResults.Count(r => r >= Math.Max(poisonFace, diceGoal));
+        }
         LethalStrike = lethalStrike;
         LethalStrikeHits = forWound && lethalStrike ? rawResults.Count(r => r == 6) : lethalStrikeHits;
         Fury = fury;
@@ -83,6 +89,7 @@ public class RollResult
     public bool Poison { get; }
     public bool Poison5Up { get; }
     public int PoisonHits { get; }
+    public int PoisonedHits { get; }
     public bool LethalStrike { get; }
     public int LethalStrikeHits { get; }
     public bool Fury { get; }

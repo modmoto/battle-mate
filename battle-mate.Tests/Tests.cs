@@ -1,3 +1,4 @@
+using System.Linq;
 using battle_mate.Pages.BattleResult;
 using NUnit.Framework;
 
@@ -94,6 +95,24 @@ public class Tests
         Assert.AreEqual(6, toWOund.SucessfullRolls);
         Assert.AreEqual(4, toWOund.FailedRolls);
         Assert.AreEqual(7, toWOund.RawResults.Count);
+    }
+
+    [TestCase(123)]
+    [TestCase(7)]
+    [TestCase(42)]
+    public void TestToHitPoison5On6s_FivesWoundWithoutHitting(int seed)
+    {
+        var dice = new Dice(seed);
+        var hits = dice.ToHit(30, 6, 6, false, true, false, true, false);
+        var sixes = hits.RawResults.Count(r => r == 6);
+        var fives = hits.RawResults.Count(r => r == 5);
+
+        var wounds = dice.ToWound(4, hits);
+
+        Assert.AreEqual(2 * sixes, hits.SucessfullRolls);
+        Assert.AreEqual(sixes + fives, hits.PoisonHits);
+        Assert.AreEqual(sixes, wounds.RawResults.Count);
+        Assert.AreEqual(sixes + fives + wounds.RawResults.Count(r => r >= 4), wounds.SucessfullRolls);
     }
 
     [Test]
