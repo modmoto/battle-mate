@@ -25,13 +25,13 @@ public class ProbabilityChain
     {
         get
         {
+            var hits = new Probability(StartDice, ToHit, RerollsHit);
             if (BattleFocusChecked)
             {
-                var battleFocusHits = StartDice / 6d;
-                return new Probability(StartDice, ToHit, RerollsHit, battleFocusHits);
+                return new Probability(StartDice, ToHit, RerollsHit, hits.NaturalRollsOf(6));
             }
-            
-            return new(StartDice, ToHit, RerollsHit);
+
+            return hits;
         }
     }
 
@@ -44,8 +44,8 @@ public class ProbabilityChain
             if (Poison5Checked || PoisonChecked)
             {
                 var poisonFace = Poison5Checked ? 5 : 6;
-                var poisonWounds = hits.StartResult * (7 - poisonFace) / 6d;
-                var poisonedHits = hits.StartResult * (7 - Math.Max(poisonFace, ToHit)) / 6d;
+                var poisonWounds = hits.NaturalRollsOf(poisonFace);
+                var poisonedHits = hits.NaturalRollsOf(Math.Max(poisonFace, ToHit));
                 return new Probability(hits.SuccessResult - poisonedHits, ToWound, RerollsWound, poisonWounds);
             }
 

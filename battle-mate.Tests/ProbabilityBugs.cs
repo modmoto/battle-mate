@@ -150,4 +150,57 @@ public class ProbabilityBugs
         Assert.AreEqual(4, chain.ExpectedWounds.StartResult, Precision);
         Assert.AreEqual(10, chain.ExpectedWounds.SuccessResult, Precision);
     }
+
+    [Test]
+    public void RerollFailedHits_WithBattleFocus_RerolledSixesGiveExtraHits()
+    {
+        var chain = Chain();
+        chain.BattleFocusChecked = true;
+        chain.RerollsHit = new RerollDto { RerollFailsChecked = true };
+
+        Assert.AreEqual(6, chain.ExpectedHits.Additional, Precision);
+        Assert.AreEqual(24, chain.ExpectedHits.SuccessResult, Precision);
+    }
+
+    [Test]
+    public void Reroll1s_WithBattleFocus_RerolledSixesGiveExtraHits()
+    {
+        var chain = Chain();
+        chain.BattleFocusChecked = true;
+        chain.RerollsHit = new RerollDto { Reroll1SChecked = true };
+
+        Assert.AreEqual(14 + 24 * 7d / 36d, chain.ExpectedHits.SuccessResult, Precision);
+    }
+
+    [Test]
+    public void RerollSuccessfulHits_WithBattleFocus_OnlyFinalSixesGiveExtraHits()
+    {
+        var chain = Chain();
+        chain.BattleFocusChecked = true;
+        chain.RerollsHit = new RerollDto { RerollSuccessChecked = true };
+
+        Assert.AreEqual(2, chain.ExpectedHits.Additional, Precision);
+        Assert.AreEqual(8, chain.ExpectedHits.SuccessResult, Precision);
+    }
+
+    [Test]
+    public void RerollFailedHits_WithPoison_RerolledSixesArePoisoned()
+    {
+        var chain = Chain();
+        chain.PoisonChecked = true;
+        chain.RerollsHit = new RerollDto { RerollFailsChecked = true };
+
+        Assert.AreEqual(6, chain.ExpectedWounds.Additional, Precision);
+    }
+
+    [Test]
+    public void AutoHit_DoesNotTriggerBattleFocusOrPoison()
+    {
+        var chain = Chain(hit: 1);
+        chain.BattleFocusChecked = true;
+        chain.PoisonChecked = true;
+
+        Assert.AreEqual(24, chain.ExpectedHits.SuccessResult, Precision);
+        Assert.AreEqual(12, chain.ExpectedWounds.SuccessResult, Precision);
+    }
 }
