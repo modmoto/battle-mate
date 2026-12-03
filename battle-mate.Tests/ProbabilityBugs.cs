@@ -127,4 +127,27 @@ public class ProbabilityBugs
         Assert.AreEqual(3, chain.ExpectedArmorSaves.SuccessResult, Precision);
         Assert.AreEqual(3, chain.ExpectedArmorSaves.FailedResult, Precision);
     }
+
+    [Test]
+    public void Poison5_WhenHittingOn6s_NaturalFivesWoundWithoutHitting()
+    {
+        var chain = Chain(hit: 6);
+        chain.Poison5Checked = true;
+
+        Assert.AreEqual(4, chain.ExpectedHits.SuccessResult, Precision);
+        Assert.AreEqual(0, chain.ExpectedWounds.StartResult, Precision);
+        Assert.AreEqual(8, chain.ExpectedWounds.Additional, Precision);
+        Assert.AreEqual(8, chain.ExpectedWounds.SuccessResult, Precision);
+    }
+
+    [Test]
+    public void Poison5_WithBattleFocus_WhenHittingOn6s_ExtraHitsWoundNormally()
+    {
+        var chain = Chain(hit: 6);
+        chain.Poison5Checked = true;
+        chain.BattleFocusChecked = true;
+
+        Assert.AreEqual(4, chain.ExpectedWounds.StartResult, Precision);
+        Assert.AreEqual(10, chain.ExpectedWounds.SuccessResult, Precision);
+    }
 }

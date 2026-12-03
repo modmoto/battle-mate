@@ -40,21 +40,16 @@ public class ProbabilityChain
     {
         get
         {
-            if (Poison5Checked)
+            var hits = ExpectedHits;
+            if (Poison5Checked || PoisonChecked)
             {
-                var poison5Hits = ExpectedHits.StartResult / 3d;
-                var hitsWithOutPoison5 = ExpectedHits.SuccessResult - poison5Hits;
-                return new Probability(hitsWithOutPoison5, ToWound, RerollsWound, poison5Hits);
+                var poisonFace = Poison5Checked ? 5 : 6;
+                var poisonWounds = hits.StartResult * (7 - poisonFace) / 6d;
+                var poisonedHits = hits.StartResult * (7 - Math.Max(poisonFace, ToHit)) / 6d;
+                return new Probability(hits.SuccessResult - poisonedHits, ToWound, RerollsWound, poisonWounds);
             }
-            
-            if (PoisonChecked)
-            {
-                var poisonHits = ExpectedHits.StartResult / 6d;
-                var hitsWithOutPoison = ExpectedHits.SuccessResult - poisonHits;
-                return new Probability(hitsWithOutPoison, ToWound, RerollsWound, poisonHits);
-            }
-            
-            return ExpectedHits.Append(ToWound, RerollsWound);
+
+            return hits.Append(ToWound, RerollsWound);
         }
     }
 

@@ -6,7 +6,7 @@
 }
 else if (Prob.PoisonChecked || Prob.Poison5Checked)
 {
-  <span>@((Prob.ExpectedHits.SuccessResult - Prob.ExpectedWounds.Additional).ToString("F2")) hits, @Prob.ExpectedWounds.Additional.ToString("F2") P</span>
+  <span>@Prob.ExpectedWounds.StartResult.ToString("F2") hits, @Prob.ExpectedWounds.Additional.ToString("F2") P</span>
 }
 else if (Prob.BattleFocusChecked)
 {
