@@ -203,4 +203,11 @@ public class ProbabilityBugs
         Assert.AreEqual(24, chain.ExpectedHits.SuccessResult, Precision);
         Assert.AreEqual(12, chain.ExpectedWounds.SuccessResult, Precision);
     }
+
+    [Test]
+    public void RerollDto_IsChecked_IncludesRerollSuccess()
+    {
+        Assert.IsTrue(new RerollDto { RerollSuccessChecked = true }.IsChecked);
+        Assert.IsFalse(new RerollDto().IsChecked);
+    }
 }
