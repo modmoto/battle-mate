@@ -29,20 +29,20 @@ public class ProbabilityBugs
     }
 
     [Test]
-    public void Reroll1s_WithBattleFocus_DoesNotRerollExtraHits()
+    public void Reroll1s_WithFury_DoesNotRerollExtraHits()
     {
         var chain = Chain();
-        chain.BattleFocusChecked = true;
+        chain.FuryChecked = true;
         chain.RerollsHit = new RerollDto { Reroll1SChecked = true };
 
         Assert.AreEqual(2, chain.ExpectedHits.RerollCount, Precision);
     }
 
     [Test]
-    public void RerollFailedHits_WithBattleFocus_DoesNotSubtractExtraHits()
+    public void RerollFailedHits_WithFury_DoesNotSubtractExtraHits()
     {
         var chain = Chain();
-        chain.BattleFocusChecked = true;
+        chain.FuryChecked = true;
         chain.RerollsHit = new RerollDto { RerollFailsChecked = true };
 
         Assert.AreEqual(6, chain.ExpectedHits.RerollCount, Precision);
@@ -141,21 +141,21 @@ public class ProbabilityBugs
     }
 
     [Test]
-    public void Poison5_WithBattleFocus_WhenHittingOn6s_ExtraHitsWoundNormally()
+    public void Poison5_WithFury_WhenHittingOn6s_ExtraHitsWoundNormally()
     {
         var chain = Chain(hit: 6);
         chain.Poison5Checked = true;
-        chain.BattleFocusChecked = true;
+        chain.FuryChecked = true;
 
         Assert.AreEqual(4, chain.ExpectedWounds.StartResult, Precision);
         Assert.AreEqual(10, chain.ExpectedWounds.SuccessResult, Precision);
     }
 
     [Test]
-    public void RerollFailedHits_WithBattleFocus_RerolledSixesGiveExtraHits()
+    public void RerollFailedHits_WithFury_RerolledSixesGiveExtraHits()
     {
         var chain = Chain();
-        chain.BattleFocusChecked = true;
+        chain.FuryChecked = true;
         chain.RerollsHit = new RerollDto { RerollFailsChecked = true };
 
         Assert.AreEqual(6, chain.ExpectedHits.Additional, Precision);
@@ -163,20 +163,20 @@ public class ProbabilityBugs
     }
 
     [Test]
-    public void Reroll1s_WithBattleFocus_RerolledSixesGiveExtraHits()
+    public void Reroll1s_WithFury_RerolledSixesGiveExtraHits()
     {
         var chain = Chain();
-        chain.BattleFocusChecked = true;
+        chain.FuryChecked = true;
         chain.RerollsHit = new RerollDto { Reroll1SChecked = true };
 
         Assert.AreEqual(14 + 24 * 7d / 36d, chain.ExpectedHits.SuccessResult, Precision);
     }
 
     [Test]
-    public void RerollSuccessfulHits_WithBattleFocus_OnlyFinalSixesGiveExtraHits()
+    public void RerollSuccessfulHits_WithFury_OnlyFinalSixesGiveExtraHits()
     {
         var chain = Chain();
-        chain.BattleFocusChecked = true;
+        chain.FuryChecked = true;
         chain.RerollsHit = new RerollDto { RerollSuccessChecked = true };
 
         Assert.AreEqual(2, chain.ExpectedHits.Additional, Precision);
@@ -194,10 +194,10 @@ public class ProbabilityBugs
     }
 
     [Test]
-    public void AutoHit_DoesNotTriggerBattleFocusOrPoison()
+    public void AutoHit_DoesNotTriggerFuryOrPoison()
     {
         var chain = Chain(hit: 1);
-        chain.BattleFocusChecked = true;
+        chain.FuryChecked = true;
         chain.PoisonChecked = true;
 
         Assert.AreEqual(24, chain.ExpectedHits.SuccessResult, Precision);
@@ -280,7 +280,7 @@ public class ProbabilityBugs
             ToWound = wound,
             ToArmorSave = armor,
             ToWardSave = ward,
-            BattleFocusChecked = bf,
+            FuryChecked = bf,
             PoisonChecked = poison,
             Poison5Checked = poison5,
             LethalStrikeChecked = lethal,

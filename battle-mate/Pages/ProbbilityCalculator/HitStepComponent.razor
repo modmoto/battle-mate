@@ -1,13 +1,13 @@
 ﻿@using battle_mate.Pages.BattleResult
 
 <span>@Prob.StartDice hitting on @Prob.ToHit+</span> 
-@if (Prob.BattleFocusChecked && (Prob.PoisonChecked || Prob.Poison5Checked))
+@if (Prob.FuryChecked && (Prob.PoisonChecked || Prob.Poison5Checked))
 {
-    <span>with Battlefocus and Poison</span>
+    <span>with Fury and Poison</span>
 } 
-else if (Prob.BattleFocusChecked)
+else if (Prob.FuryChecked)
 {
-    <span>with Battlefocus</span>
+    <span>with Fury</span>
 }
 else if (Prob.Poison5Checked)
 {

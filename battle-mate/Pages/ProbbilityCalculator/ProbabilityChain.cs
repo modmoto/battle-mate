@@ -8,7 +8,8 @@ public class ProbabilityChain
     public bool PoisonChecked { get; set; }
     public bool Poison5Checked { get; set; }
     public bool LethalStrikeChecked { get; set; }
-    public bool BattleFocusChecked { get; set; }
+    [JsonPropertyName("battleFocusChecked")]
+    public bool FuryChecked { get; set; }
     
     public RerollDto RerollsHit  { get; set; }
     public RerollDto RerollsWound { get; set; }
@@ -26,7 +27,7 @@ public class ProbabilityChain
         get
         {
             var hits = new Probability(StartDice, ToHit, RerollsHit);
-            if (BattleFocusChecked)
+            if (FuryChecked)
             {
                 return new Probability(StartDice, ToHit, RerollsHit, hits.NaturalRollsOf(6));
             }

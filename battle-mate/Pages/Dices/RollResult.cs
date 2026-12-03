@@ -15,7 +15,7 @@ public class RollResult
         RerollState rerollState,
         int diceGoal,
         bool forHit,
-        bool battleFocus,
+        bool fury,
         bool forWound,
         bool poison,
         bool poison5Up,
@@ -47,8 +47,8 @@ public class RollResult
         }
         LethalStrike = lethalStrike;
         LethalStrikeHits = forWound && lethalStrike ? rawResults.Count(r => r == 6) : lethalStrikeHits;
-        BattleFocus = battleFocus;
-        BattleFocusHits = battleFocus ? rawResults.Count(r => r == 6) : 0;
+        Fury = fury;
+        FuryHits = fury ? rawResults.Count(r => r == 6) : 0;
         DiceSides = sides;
         DiceGoal = diceGoal;
         RollState = state;
@@ -65,9 +65,9 @@ public class RollResult
             FailedRolls += lethalStrikeHits;
         }
             
-        if (forHit && battleFocus)
+        if (forHit && fury)
         {
-            SucessfullRolls += BattleFocusHits;
+            SucessfullRolls += FuryHits;
         }
     }
 
@@ -85,8 +85,8 @@ public class RollResult
     public int PoisonHits { get; }
     public bool LethalStrike { get; }
     public int LethalStrikeHits { get; }
-    public bool BattleFocus { get; }
-    public int BattleFocusHits { get; }
+    public bool Fury { get; }
+    public int FuryHits { get; }
     public List<DiceResultGroup> GroupedResults { get; }
     public RollState RollState { get; }
     public RerollState RerollState { get; }
@@ -98,7 +98,7 @@ public class RollResult
         if (RerollState != RerollState.NoReroll)
         {
             return new RollResult(OldResults, new List<int>(), new List<int>(), DiceSides, RollState,
-                RerollState.NoReroll, DiceGoal, false, BattleFocus, false, Poison, Poison5Up, PoisonHits, false,
+                RerollState.NoReroll, DiceGoal, false, Fury, false, Poison, Poison5Up, PoisonHits, false,
                 LethalStrike, LethalStrikeHits);
         }
 

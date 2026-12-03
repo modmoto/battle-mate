@@ -47,14 +47,14 @@ public class Tests
     }
         
     [Test]
-    public void TestToHitBattleFocus()
+    public void TestToHitFury()
     {
         var dice = new Dice(123);
         var rest = dice.ToHit(12, 6, 4, false, true, false, false, false);
 
         var toWOund = dice.ToWound(3, rest);
 
-        Assert.AreEqual(3, rest.BattleFocusHits);
+        Assert.AreEqual(3, rest.FuryHits);
         Assert.AreEqual(10, rest.SucessfullRolls);
         Assert.AreEqual(RollState.ToWound, toWOund.RollState);
         Assert.AreEqual(4, toWOund.SucessfullRolls);
@@ -63,14 +63,14 @@ public class Tests
     }
         
     [Test]
-    public void TestToHitBattleFocusAndPoison5()
+    public void TestToHitFuryAndPoison5()
     {
         var dice = new Dice(123);
         var rest = dice.ToHit(12, 6, 4, false, true, false, true, false);
 
         var toWOund = dice.ToWound(3, rest);
 
-        Assert.AreEqual(3, rest.BattleFocusHits);
+        Assert.AreEqual(3, rest.FuryHits);
         Assert.AreEqual(6, rest.PoisonHits);
         Assert.AreEqual(10, rest.SucessfullRolls);
         Assert.AreEqual(RollState.ToWound, toWOund.RollState);
@@ -80,14 +80,14 @@ public class Tests
     }
         
     [Test]
-    public void TestToHitBattleFocusAndPoison()
+    public void TestToHitFuryAndPoison()
     {
         var dice = new Dice(123);
         var rest = dice.ToHit(12, 6, 4, false, true, true, false, false);
 
         var toWOund = dice.ToWound(3, rest);
 
-        Assert.AreEqual(3, rest.BattleFocusHits);
+        Assert.AreEqual(3, rest.FuryHits);
         Assert.AreEqual(3, rest.PoisonHits);
         Assert.AreEqual(10, rest.SucessfullRolls);
         Assert.AreEqual(RollState.ToWound, toWOund.RollState);

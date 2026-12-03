@@ -15,7 +15,7 @@ public class ProbabilityState
     public bool PoisonChecked { get; set; }
     public bool Poison5Checked { get; set; }
     public bool LethalStrikeChecked { get; set; }
-    public bool BattleFocusChecked { get; set; }
+    public bool FuryChecked { get; set; }
     public bool RerollSuccessChecked { get; set; }
     public bool RerollFailsChecked { get; set; }
     public bool Reroll1SChecked { get; set; }
@@ -68,7 +68,7 @@ public class ProbabilityState
                 PoisonChecked = false;
                 Poison5Checked = false;
                 LethalStrikeChecked = false;
-                BattleFocusChecked = false;
+                FuryChecked = false;
                 OnProbabilitiesChanged?.Invoke(this, EventArgs.Empty);
                 break;
         }
@@ -92,7 +92,7 @@ public class ProbabilityState
     {
         BuildingChain.PoisonChecked = PoisonChecked;
         BuildingChain.Poison5Checked = Poison5Checked;
-        BuildingChain.BattleFocusChecked = BattleFocusChecked;
+        BuildingChain.FuryChecked = FuryChecked;
         BuildingChain.LethalStrikeChecked = LethalStrikeChecked;
     }
 

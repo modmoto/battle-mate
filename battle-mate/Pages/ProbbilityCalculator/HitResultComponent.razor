@@ -1,16 +1,16 @@
 ﻿@using battle_mate.Pages.BattleResult
 
-@if (Prob.BattleFocusChecked && (Prob.PoisonChecked || Prob.Poison5Checked))
+@if (Prob.FuryChecked && (Prob.PoisonChecked || Prob.Poison5Checked))
 {
-  <span>@Prob.ExpectedHits.SuccessResult.ToString("F2") hits @Prob.ExpectedHits.Additional.ToString("F2") BF, @Prob.ExpectedWounds.Additional.ToString("F2") P</span>
+  <span>@Prob.ExpectedHits.SuccessResult.ToString("F2") hits @Prob.ExpectedHits.Additional.ToString("F2") Fury, @Prob.ExpectedWounds.Additional.ToString("F2") P</span>
 }
 else if (Prob.PoisonChecked || Prob.Poison5Checked)
 {
   <span>@Prob.ExpectedWounds.StartResult.ToString("F2") hits, @Prob.ExpectedWounds.Additional.ToString("F2") P</span>
 }
-else if (Prob.BattleFocusChecked)
+else if (Prob.FuryChecked)
 {
-  <span>@Prob.ExpectedHits.SuccessResult.ToString("F2") hits, @Prob.ExpectedHits.Additional.ToString("F2") BF</span>
+  <span>@Prob.ExpectedHits.SuccessResult.ToString("F2") hits, @Prob.ExpectedHits.Additional.ToString("F2") Fury</span>
 }
 else
 {

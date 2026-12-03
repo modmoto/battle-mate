@@ -110,9 +110,9 @@
           </label>
         </li>
         <li class="ps-2 py-3">
-          <input class="form-check-input" type="checkbox" value="" id="_battleFocusChecked" checked="@_battleFocusChecked" disabled="@(CurrentRoleState is not (RollState.WardSave or RollState.None or RollState.ToHit))" @onclick="ToggleBattleFocus">
-          <label class="form-check-label ps-2" for="_battleFocusChecked">
-            Battlefocus
+          <input class="form-check-input" type="checkbox" value="" id="_furyChecked" checked="@_furyChecked" disabled="@(CurrentRoleState is not (RollState.WardSave or RollState.None or RollState.ToHit))" @onclick="ToggleFury">
+          <label class="form-check-label ps-2" for="_furyChecked">
+            Fury
           </label>
         </li>
         <li class="ps-2 py-3">
@@ -316,9 +316,9 @@
         {
           <div>
             <b>@(rollResult.val.SucessfullRolls) hitting</b>
-            @if (rollResult.val.BattleFocus)
+            @if (rollResult.val.Fury)
             {
-              <span> (+@rollResult.val.BattleFocusHits hits from Battlefocus)</span>
+              <span> (+@rollResult.val.FuryHits hits from Fury)</span>
             }
             <span> on @(rollResult.val.DiceGoal)+</span>
             @if (rollResult.val.Poison || rollResult.val.Poison5Up)
@@ -430,7 +430,7 @@
   private bool _poisonChecked;
   private bool _poison5Checked;
   private bool _lethalStrikeChecked;
-  private bool _battleFocusChecked;
+  private bool _furyChecked;
   private bool IsFirstRoll => CurrentRoleState is RollState.WardSave or RollState.NoWardSave or RollState.None;
   private RollResult CurrentRole => CurrentDiceMessage?.Results?.First();
   private bool RerollNotPossible => CurrentRole?.RerollState != RerollState.NoReroll || CurrentRoleState is RollState.AutomaticHit or RollState.AutomaticWound or RollState.NoArmorSave or RollState.NoWardSave;
@@ -445,7 +445,7 @@
       var list = new List<string>();
       if (CurrentRole?.Poison == true && CurrentRole?.Poison5Up != true) list.Add("Poison");
       if (CurrentRole?.Poison5Up == true) list.Add("Poison 5+");
-      if (CurrentRole?.BattleFocus == true) list.Add("Battlefocus");
+      if (CurrentRole?.Fury == true) list.Add("Fury");
       if (CurrentRole?.LethalStrike == true) list.Add("Lethal strike");
       return list;
     }
@@ -512,14 +512,14 @@
   {
     var rollResult = CurrentRoleState switch
     {
-      RollState.None => _dice.ToHit(diceAmount, _diceState.SelectedDice ?? 6, toHit, automaticHits, _battleFocusChecked, _poisonChecked, _poison5Checked, _lethalStrikeChecked),
+      RollState.None => _dice.ToHit(diceAmount, _diceState.SelectedDice ?? 6, toHit, automaticHits, _furyChecked, _poisonChecked, _poison5Checked, _lethalStrikeChecked),
       RollState.AutomaticHit => _dice.ToWound(toHit, oldResult),
       RollState.ToHit => _dice.ToWound(toHit, oldResult),
       RollState.ToWound => _dice.ArmorSave(toHit, oldResult),
       RollState.AutomaticWound => _dice.ArmorSave(toHit, oldResult),
       RollState.ArmorSave => DoAndResetRoll(toHit, oldResult),
       RollState.NoArmorSave => DoAndResetRoll(toHit, oldResult),
-      _ => _dice.ToHit(diceAmount, _diceState.SelectedDice ?? 6, toHit, automaticHits, _battleFocusChecked, _poisonChecked, _poison5Checked, _lethalStrikeChecked)
+      _ => _dice.ToHit(diceAmount, _diceState.SelectedDice ?? 6, toHit, automaticHits, _furyChecked, _poisonChecked, _poison5Checked, _lethalStrikeChecked)
       };
     return rollResult;
   }
@@ -529,7 +529,7 @@
     var rollResult = _dice.WardSave(toHit, oldResult);
     _poison5Checked = false;
     _poisonChecked = false;
-    _battleFocusChecked = false;
+    _furyChecked = false;
     _lethalStrikeChecked = false;
     return rollResult;
   }
@@ -595,25 +595,25 @@
     var currentRole = CurrentRole;
     if (_lethalStrikeChecked && CurrentRoleState == RollState.ToWound && !currentRole.LethalStrike)
     {
-      CurrentDiceMessage.Results[0] = new RollResult(currentRole.RawResults, currentRole.RerollResults, currentRole.OldResults, currentRole.DiceSides, currentRole.RollState, currentRole.RerollState, currentRole.DiceGoal, false, currentRole.BattleFocus, true, currentRole.Poison, currentRole.Poison5Up, currentRole.PoisonHits, false, _lethalStrikeChecked, currentRole.LethalStrikeHits);
+      CurrentDiceMessage.Results[0] = new RollResult(currentRole.RawResults, currentRole.RerollResults, currentRole.OldResults, currentRole.DiceSides, currentRole.RollState, currentRole.RerollState, currentRole.DiceGoal, false, currentRole.Fury, true, currentRole.Poison, currentRole.Poison5Up, currentRole.PoisonHits, false, _lethalStrikeChecked, currentRole.LethalStrikeHits);
     }
     else if (!_lethalStrikeChecked && CurrentRoleState == RollState.ToWound && currentRole.LethalStrike)
     {
-      CurrentDiceMessage.Results[0] = new RollResult(currentRole.RawResults, currentRole.RerollResults, currentRole.OldResults, currentRole.DiceSides, currentRole.RollState, currentRole.RerollState, currentRole.DiceGoal, false, currentRole.BattleFocus, true, currentRole.Poison, currentRole.Poison5Up, currentRole.PoisonHits, false, _lethalStrikeChecked, currentRole.LethalStrikeHits);
+      CurrentDiceMessage.Results[0] = new RollResult(currentRole.RawResults, currentRole.RerollResults, currentRole.OldResults, currentRole.DiceSides, currentRole.RollState, currentRole.RerollState, currentRole.DiceGoal, false, currentRole.Fury, true, currentRole.Poison, currentRole.Poison5Up, currentRole.PoisonHits, false, _lethalStrikeChecked, currentRole.LethalStrikeHits);
     }
   }
 
-  private void ToggleBattleFocus()
+  private void ToggleFury()
   {
-    _battleFocusChecked = !_battleFocusChecked;
+    _furyChecked = !_furyChecked;
     var currentRole = CurrentRole;
-    if (_battleFocusChecked && CurrentRoleState == RollState.ToHit && !currentRole.BattleFocus)
+    if (_furyChecked && CurrentRoleState == RollState.ToHit && !currentRole.Fury)
     {
-      CurrentDiceMessage.Results[0] = new RollResult(currentRole.RawResults, currentRole.RerollResults, currentRole.OldResults, currentRole.DiceSides, currentRole.RollState, currentRole.RerollState, currentRole.DiceGoal, true, _battleFocusChecked, false, currentRole.Poison, currentRole.Poison5Up, currentRole.PoisonHits, false, currentRole.LethalStrike, currentRole.LethalStrikeHits);
+      CurrentDiceMessage.Results[0] = new RollResult(currentRole.RawResults, currentRole.RerollResults, currentRole.OldResults, currentRole.DiceSides, currentRole.RollState, currentRole.RerollState, currentRole.DiceGoal, true, _furyChecked, false, currentRole.Poison, currentRole.Poison5Up, currentRole.PoisonHits, false, currentRole.LethalStrike, currentRole.LethalStrikeHits);
     }
-    else if (!_battleFocusChecked && CurrentRoleState == RollState.ToHit && currentRole.BattleFocus)
+    else if (!_furyChecked && CurrentRoleState == RollState.ToHit && currentRole.Fury)
     {
-      CurrentDiceMessage.Results[0] = new RollResult(currentRole.RawResults, currentRole.RerollResults, currentRole.OldResults, currentRole.DiceSides, currentRole.RollState, currentRole.RerollState, currentRole.DiceGoal, true, _battleFocusChecked, false, currentRole.Poison, currentRole.Poison5Up, currentRole.PoisonHits, false, currentRole.LethalStrike, currentRole.LethalStrikeHits);
+      CurrentDiceMessage.Results[0] = new RollResult(currentRole.RawResults, currentRole.RerollResults, currentRole.OldResults, currentRole.DiceSides, currentRole.RollState, currentRole.RerollState, currentRole.DiceGoal, true, _furyChecked, false, currentRole.Poison, currentRole.Poison5Up, currentRole.PoisonHits, false, currentRole.LethalStrike, currentRole.LethalStrikeHits);
     }
   }
 
@@ -623,11 +623,11 @@
     var currentRole = CurrentRole;
     if (_poison5Checked && CurrentRoleState == RollState.ToHit && !currentRole.Poison5Up)
     {
-      CurrentDiceMessage.Results[0] = new RollResult(currentRole.RawResults, currentRole.RerollResults, currentRole.OldResults, currentRole.DiceSides, currentRole.RollState, currentRole.RerollState, currentRole.DiceGoal, true, currentRole.BattleFocus, false, currentRole.Poison, _poison5Checked, currentRole.PoisonHits, false, currentRole.LethalStrike, currentRole.LethalStrikeHits);
+      CurrentDiceMessage.Results[0] = new RollResult(currentRole.RawResults, currentRole.RerollResults, currentRole.OldResults, currentRole.DiceSides, currentRole.RollState, currentRole.RerollState, currentRole.DiceGoal, true, currentRole.Fury, false, currentRole.Poison, _poison5Checked, currentRole.PoisonHits, false, currentRole.LethalStrike, currentRole.LethalStrikeHits);
     }
     else if (!_poison5Checked && CurrentRoleState == RollState.ToHit && currentRole.Poison5Up)
     {
-      CurrentDiceMessage.Results[0] = new RollResult(currentRole.RawResults, currentRole.RerollResults, currentRole.OldResults, currentRole.DiceSides, currentRole.RollState, currentRole.RerollState, currentRole.DiceGoal, true, currentRole.BattleFocus, false, currentRole.Poison, _poison5Checked, currentRole.PoisonHits, false, currentRole.LethalStrike, currentRole.LethalStrikeHits);
+      CurrentDiceMessage.Results[0] = new RollResult(currentRole.RawResults, currentRole.RerollResults, currentRole.OldResults, currentRole.DiceSides, currentRole.RollState, currentRole.RerollState, currentRole.DiceGoal, true, currentRole.Fury, false, currentRole.Poison, _poison5Checked, currentRole.PoisonHits, false, currentRole.LethalStrike, currentRole.LethalStrikeHits);
     }
   }
 
@@ -637,11 +637,11 @@
     var currentRole = CurrentRole;
     if (_poisonChecked && CurrentRoleState == RollState.ToHit && !currentRole.Poison)
     {
-      CurrentDiceMessage.Results[0] = new RollResult(currentRole.RawResults, currentRole.RerollResults, currentRole.OldResults, currentRole.DiceSides, currentRole.RollState, currentRole.RerollState, currentRole.DiceGoal, true, currentRole.BattleFocus, false, _poisonChecked, currentRole.Poison5Up, currentRole.PoisonHits, false, currentRole.LethalStrike, currentRole.LethalStrikeHits);
+      CurrentDiceMessage.Results[0] = new RollResult(currentRole.RawResults, currentRole.RerollResults, currentRole.OldResults, currentRole.DiceSides, currentRole.RollState, currentRole.RerollState, currentRole.DiceGoal, true, currentRole.Fury, false, _poisonChecked, currentRole.Poison5Up, currentRole.PoisonHits, false, currentRole.LethalStrike, currentRole.LethalStrikeHits);
     }
     else if (!_poisonChecked && CurrentRoleState == RollState.ToHit && currentRole.Poison)
     {
-      CurrentDiceMessage.Results[0] = new RollResult(currentRole.RawResults, currentRole.RerollResults, currentRole.OldResults, currentRole.DiceSides, currentRole.RollState, currentRole.RerollState, currentRole.DiceGoal, true, currentRole.BattleFocus, false, _poisonChecked, currentRole.Poison5Up, currentRole.PoisonHits, false, currentRole.LethalStrike, currentRole.LethalStrikeHits);
+      CurrentDiceMessage.Results[0] = new RollResult(currentRole.RawResults, currentRole.RerollResults, currentRole.OldResults, currentRole.DiceSides, currentRole.RollState, currentRole.RerollState, currentRole.DiceGoal, true, currentRole.Fury, false, _poisonChecked, currentRole.Poison5Up, currentRole.PoisonHits, false, currentRole.LethalStrike, currentRole.LethalStrikeHits);
     }
   }
 

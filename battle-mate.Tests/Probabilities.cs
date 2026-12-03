@@ -312,7 +312,7 @@ public class Probabilities
     }
     
     [Test]
-    public void BattleFocus()
+    public void Fury()
     {
         var probabilityChain = new ProbabilityChain()
         {
@@ -321,7 +321,7 @@ public class Probabilities
             ToWound = 4,
             ToArmorSave = 4,
             ToWardSave = 4,
-            BattleFocusChecked = true
+            FuryChecked = true
         };
         
         Assert.AreEqual(16, probabilityChain.ExpectedHits.SuccessResult);
@@ -329,7 +329,7 @@ public class Probabilities
     }
     
     [Test]
-    public void BattleFocus_14Bug()
+    public void Fury_14Bug()
     {
         var probabilityChain = new ProbabilityChain()
         {
@@ -338,7 +338,7 @@ public class Probabilities
             ToWound = 4,
             ToArmorSave = 4,
             ToWardSave = 4,
-            BattleFocusChecked = true
+            FuryChecked = true
         };
         
         Assert.AreEqual(28d / 3d, probabilityChain.ExpectedHits.SuccessResult, 1e-9);
@@ -346,7 +346,7 @@ public class Probabilities
     }
     
     [Test]
-    public void BattleFocus_6es()
+    public void Fury_6es()
     {
         var probabilityChain = new ProbabilityChain()
         {
@@ -355,7 +355,7 @@ public class Probabilities
             ToWound = 4,
             ToArmorSave = 4,
             ToWardSave = 4,
-            BattleFocusChecked = true
+            FuryChecked = true
         };
         
         Assert.AreEqual(8, probabilityChain.ExpectedHits.SuccessResult);
@@ -363,7 +363,7 @@ public class Probabilities
     }
     
     [Test]
-    public void BattleFocusAndPoison()
+    public void FuryAndPoison()
     {
         var probabilityChain = new ProbabilityChain()
         {
@@ -372,7 +372,7 @@ public class Probabilities
             ToWound = 4,
             ToArmorSave = 4,
             ToWardSave = 4,
-            BattleFocusChecked = true,
+            FuryChecked = true,
             PoisonChecked = true
         };
         
@@ -381,7 +381,7 @@ public class Probabilities
     }
     
     [Test]
-    public void BattleFocusAndPoison5()
+    public void FuryAndPoison5()
     {
         var probabilityChain = new ProbabilityChain()
         {
@@ -390,7 +390,7 @@ public class Probabilities
             ToWound = 4,
             ToArmorSave = 4,
             ToWardSave = 4,
-            BattleFocusChecked = true,
+            FuryChecked = true,
             Poison5Checked = true
         };
         
