@@ -5,20 +5,14 @@
   @AllPoints
 </div>
 <UpAndDownComp Right="Right" Topic="Wounds" Input="Wounds" InvokeChange="InvokeWounds" ></UpAndDownComp>
-@if (HasVsPoints)
-{
-  <UpAndDownComp Right="Right" Topic="VS wounds" Input="VsWounds" InvokeChange="InvokeVsWounds" ></UpAndDownComp>  
-}
 <UpAndDownComp Right="Right" Topic="Ranks" Input="Ranks" InvokeChange="InvokeRanks"></UpAndDownComp>
 <UpAndDownComp Right="Right" Topic="Banners" Input="Banners" InvokeChange="InvokeBanners"></UpAndDownComp>
-<UpAndDownComp Right="Right" Topic="Duel" Input="Duel" InvokeChange="InvokeOverkill"></UpAndDownComp>
+<UpAndDownComp Right="Right" Topic="Flank/Rear" Input="FlankRear" InvokeChange="InvokeFlankRear"></UpAndDownComp>
 @if (HasAdditionalPoints)
 {
-  <UpAndDownComp Right="Right" Topic="Additional" Input="AdditionalPoints" InvokeChange="InvokeAdditionalPoints"></UpAndDownComp>  
+  <UpAndDownComp Right="Right" Topic="Additional" Input="AdditionalPoints" InvokeChange="InvokeAdditionalPoints"></UpAndDownComp>
 }
 <CycleChecker InvokeChange="InvokeCharging" Values="ChargeValues" Index="ChargingIndex"></CycleChecker>
-<CycleChecker InvokeChange="InvokeFlank" Values="FlankValues" Index="FlankIndex"></CycleChecker>
-<CycleChecker InvokeChange="InvokeRear" Values="RearValues" Index="RearIndex"></CycleChecker>
 
 @code {
   [Parameter]
@@ -30,50 +24,31 @@
   [Parameter]
   public int Wounds { get; set; }
   [Parameter]
-  public int VsWounds { get; set; }
-  [Parameter]
   public int Ranks { get; set; }
   [Parameter]
   public int Banners { get; set; }
   [Parameter]
-  public int Duel { get; set; }
+  public int FlankRear { get; set; }
   [Parameter]
   public int AdditionalPoints { get; set; }
   [Parameter]
   public int ChargingIndex { get; set; }
   [Parameter]
-  public int FlankIndex { get; set; }
-  [Parameter]
-  public int RearIndex { get; set; }
-  [Parameter]
   public bool HasAdditionalPoints { get; set; }
-  [Parameter]
-  public bool HasVsPoints { get; set; }
-  
+
   [Parameter]
   public EventCallback<int> InvokeWounds { get; set; }
-  [Parameter]
-  public EventCallback<int> InvokeVsWounds { get; set; }
   [Parameter]
   public EventCallback<int> InvokeRanks { get; set; }
   [Parameter]
   public EventCallback<int> InvokeBanners { get; set; }
   [Parameter]
-  public EventCallback<int> InvokeOverkill { get; set; }
+  public EventCallback<int> InvokeFlankRear { get; set; }
   [Parameter]
   public EventCallback<int> InvokeAdditionalPoints { get; set; }
-  
-  [Parameter]
-  public EventCallback<int> InvokeRear { get; set; }
-  [Parameter]
-  public EventCallback<int> InvokeFlank { get; set; }
   [Parameter]
   public EventCallback<int> InvokeCharging { get; set; }
-  
+
   [Parameter]
   public List<PointStrings> ChargeValues { get; set; }
-  [Parameter]
-  public List<PointStrings> FlankValues  { get; set; }
-  [Parameter]
-  public List<PointStrings> RearValues { get; set; }
 }

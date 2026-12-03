@@ -163,25 +163,38 @@ public class Tests
         Assert.AreEqual(7, armorSave.RawResults.Count);
     }
 
-    [TestCase(1, 1)]
-    [TestCase(2, 1)]
-    [TestCase(5, 3)]
-    [TestCase(9, 5)]
-    [TestCase(10, 5)]
-    [TestCase(11, 6)]
-    [TestCase(12, 7)]
-    [TestCase(13, 8)]
-    [TestCase(20, 15)]
-    public void TestVerminSwarmWounds(int vsWounds, int expectedPoints)
+    [Test]
+    public void FlankAndRearCountTwoPointsEach()
     {
         var combatResultState = new CombatResultState();
 
-        combatResultState.HasVerminSwarmPoints = true;
-        combatResultState.VerminSwarmWoundsLeft = vsWounds;
-        combatResultState.VerminSwarmWoundsRight = vsWounds;
-        
-        Assert.AreEqual(expectedPoints, combatResultState.VerminSwarmWoundsLeftActual);
-        Assert.AreEqual(expectedPoints, combatResultState.VerminSwarmWoundsRightActual);
+        combatResultState.FlankRearLeft = 3;
+
+        Assert.AreEqual(6, combatResultState.PointsLeft);
+        Assert.AreEqual(-6, combatResultState.PointsDifferenceRight);
+    }
+
+    [Test]
+    public void FlankAndRearCannotGoBelowZero()
+    {
+        var combatResultState = new CombatResultState();
+
+        combatResultState.FlankRearRight = -1;
+
+        Assert.AreEqual(0, combatResultState.FlankRearRight);
+    }
+
+    [Test]
+    public void ResetClearsFlankAndRear()
+    {
+        var combatResultState = new CombatResultState();
+        combatResultState.FlankRearLeft = 2;
+        combatResultState.FlankRearRight = 1;
+
+        combatResultState.ResetStats();
+
+        Assert.AreEqual(0, combatResultState.PointsLeft);
+        Assert.AreEqual(0, combatResultState.PointsRight);
     }
 
     [Test]

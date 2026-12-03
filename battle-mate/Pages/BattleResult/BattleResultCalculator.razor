@@ -5,28 +5,19 @@
     <ResultOverview AllPoints="_state.PointsLeft"
                     PointsDifference="_state.PointsDifferenceLeft"
                     InvokeWounds="val => _state.WoundsLeft = val"
-                    InvokeVsWounds="val => _state.VerminSwarmWoundsLeft = val"
                     InvokeRanks="val => _state.RanksLeft = val"
                     InvokeBanners="val => _state.BannersLeft = val"
-                    InvokeOverkill="val => _state.DuelLeft = val"
                     InvokeAdditionalPoints="val => _state.AdditionalPointsLeft = val"
                     InvokeCharging="val => _state.ChargingIndexLeft = val"
-                    InvokeFlank="val => _state.FlankIndexLeft = val"
-                    InvokeRear="val => _state.RearIndexLeft = val"
                     ChargingIndex="_state.ChargingIndexLeft"
-                    FlankIndex="_state.FlankIndexLeft"
-                    RearIndex="_state.RearIndexLeft"
                     ChargeValues="_state.PossibleChargeValues"
-                    FlankValues="_state.PossibleFlankValues"
-                    RearValues="_state.PossibleRearValues"
                     Ranks="_state.RanksLeft"
                     Banners="_state.BannersLeft"
-                    Duel="_state.DuelLeft"
+                    FlankRear="_state.FlankRearLeft"
+                    InvokeFlankRear="val => _state.FlankRearLeft = val"
                     AdditionalPoints="_state.AdditionalPointsLeft"
                     HasAdditionalPoints="_state.HasAdditionalPoints"
-                    Wounds="_state.WoundsLeft"
-                    VsWounds="_state.VerminSwarmWoundsLeft"
-                    HasVsPoints="_state.HasVerminSwarmPoints">
+                    Wounds="_state.WoundsLeft">
     </ResultOverview>
   </div>
   <div class="col p-0 ps-2">
@@ -34,28 +25,19 @@
                     AllPoints="_state.PointsRight"
                     PointsDifference="_state.PointsDifferenceRight"
                     InvokeWounds="val => _state.WoundsRight = val"
-                    InvokeVsWounds="val => _state.VerminSwarmWoundsRight = val"
                     InvokeRanks="val => _state.RanksRight = val"
                     InvokeBanners="val => _state.BannersRight = val"
-                    InvokeOverkill="val => _state.DuelRight = val"
                     InvokeAdditionalPoints="val => _state.AdditionalPointsRight = val"
                     InvokeCharging="val => _state.ChargingIndexRight = val"
-                    InvokeFlank="val => _state.FlankIndexRight = val"
-                    InvokeRear="val => _state.RearIndexRight = val"
                     ChargingIndex="_state.ChargingIndexRight"
-                    FlankIndex="_state.FlankIndexRight"
-                    RearIndex="_state.RearIndexRight"
                     ChargeValues="_state.PossibleChargeValues"
-                    FlankValues="_state.PossibleFlankValues"
-                    RearValues="_state.PossibleRearValues"
                     Ranks="_state.RanksRight"
                     Banners="_state.BannersRight"
-                    Duel="_state.DuelRight"
+                    FlankRear="_state.FlankRearRight"
+                    InvokeFlankRear="val => _state.FlankRearRight = val"
                     AdditionalPoints="_state.AdditionalPointsRight"
                     HasAdditionalPoints="_state.HasAdditionalPoints"
-                    Wounds="_state.WoundsRight"
-                    VsWounds="_state.VerminSwarmWoundsRight"
-                    HasVsPoints="_state.HasVerminSwarmPoints">
+                    Wounds="_state.WoundsRight">
     </ResultOverview>
   </div>
 </div>
@@ -79,7 +61,6 @@
             <div class="col">
               <UpAndDownOptionComp Topic="Ranks" Input="_state.DefaultRanks" InvokeChange="val => _state.DefaultRanks = val"></UpAndDownOptionComp>
               <UpAndDownOptionComp Topic="Banners" Input="_state.DefaultBanners" InvokeChange="val => _state.DefaultBanners = val"></UpAndDownOptionComp>
-              <CycleChecker Values="_state.PossibleVerminSwarmWoundOptions" InvokeChange="newVal => _state.HasVerminSwarmPoints = newVal != 0" Index="_state.HasVerminSwarmPoints ? 1 : 0"></CycleChecker>
               <CycleChecker Values="_state.PossibleAdditionalOptions" InvokeChange="newVal => _state.HasAdditionalPoints = newVal != 0" Index="_state.HasAdditionalPoints ? 1 : 0"></CycleChecker>
               <CycleChecker Values="_state.PossibleHasResetRanksAndBannersOptions" InvokeChange="newVal => _state.HasResetRanksAndBanners = newVal != 0" Index="_state.HasResetRanksAndBanners ? 1 : 0"></CycleChecker>
             </div>
@@ -105,7 +86,6 @@
       DefaultBanners = _state.DefaultBanners,
       DefaultRanks = _state.DefaultRanks,
       HasAdditionalPoints = _state.HasAdditionalPoints,
-      HasVerminSwarmPoints = _state.HasVerminSwarmPoints,
       HasResetRanksAndBanners = _state.HasResetRanksAndBanners,
     });
   }

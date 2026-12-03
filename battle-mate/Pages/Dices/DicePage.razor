@@ -222,31 +222,15 @@
               </button>
               <ul class="dropdown-menu" aria-labelledby="addToResultsOpton">
                 <li>
-                  <button class="btn btn-outline-primary m-2 float-start" disabled="@message.value.Results[0].ReportedToLeft" @onclick="() => AddWoundsToLeft(message.value, false)">
+                  <button class="btn btn-outline-primary m-2 float-start" disabled="@message.value.Results[0].ReportedToLeft" @onclick="() => AddWoundsToLeft(message.value)">
                     <span>Left</span>
                   </button>
                 </li>
-                @if (_combatResultState.HasVerminSwarmPoints)
-                {
-                  <li>
-                    <button class="btn btn-outline-primary m-2 float-start" disabled="@message.value.Results[0].ReportedToLeft" @onclick="() => AddWoundsToLeft(message.value, true)">
-                      <span>Left to VS</span>
-                    </button>
-                  </li>
-                }
                 <li>
-                  <button class="btn btn-outline-primary m-2 float-end" disabled="@message.value.Results[0].ReportedToRight" @onclick="() => AddWoundsToRight(message.value, false)">
+                  <button class="btn btn-outline-primary m-2 float-end" disabled="@message.value.Results[0].ReportedToRight" @onclick="() => AddWoundsToRight(message.value)">
                     <span>Right</span>
                   </button>
                 </li>
-                @if (_combatResultState.HasVerminSwarmPoints)
-                {
-                  <li>
-                    <button class="btn btn-outline-primary m-2 float-end" disabled="@message.value.Results[0].ReportedToRight" @onclick="() => AddWoundsToRight(message.value, true)">
-                      <span>Right to VS</span>
-                    </button>
-                  </li>
-                }
               </ul>
             </div>
           </div>
@@ -661,24 +645,24 @@
     }
   }
 
-  private void AddWoundsToLeft(DiceMessage message, bool isVerminSwarm)
+  private void AddWoundsToLeft(DiceMessage message)
   {
     var rollResult = message.Results[0];
-    _combatResultState.AddWoundLeft(rollResult.FailedRolls, isVerminSwarm);
+    _combatResultState.AddWoundLeft(rollResult.FailedRolls);
     if (rollResult.ReportedToRight)
     {
-      _combatResultState.AddWoundRight(- rollResult.FailedRolls, isVerminSwarm);
+      _combatResultState.AddWoundRight(- rollResult.FailedRolls);
     }
     rollResult.ReportLeft();
   }
 
-  private void AddWoundsToRight(DiceMessage message, bool isVerminSwarm)
+  private void AddWoundsToRight(DiceMessage message)
   {
     var rollResult = message.Results[0];
-    _combatResultState.AddWoundRight(rollResult.FailedRolls, isVerminSwarm);
+    _combatResultState.AddWoundRight(rollResult.FailedRolls);
     if (rollResult.ReportedToLeft)
     {
-      _combatResultState.AddWoundLeft(- rollResult.FailedRolls, isVerminSwarm);
+      _combatResultState.AddWoundLeft(- rollResult.FailedRolls);
     }
     rollResult.ReportRight();
   }
